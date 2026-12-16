@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'shiva/njs_appbar.dart';
-import 'shiva/njs_bottom_nav.dart';
-import 'shiva/beranda_page.dart';
-import 'nia/layanan_page.dart';
-import 'jesen/aktivitas_page.dart';
-import 'jesen/member_page.dart';
-import 'jesen/qr_page.dart';
+import 'shivanooralisa_24031003/njs_appbar.dart';
+import 'shivanooralisa_24031003/njs_bottom_nav.dart';
+import 'shivanooralisa_24031003/beranda_page.dart';
+import 'niaauliarahma_24031014/layanan_page.dart';
+import 'niaauliarahma_24031014/aktivitas_page.dart';
+import 'jesensutiyono_24031036/member_page.dart';
+import 'jesensutiyono_24031036/qr_page.dart';
 
 void main() {
   runApp(const MyApp());
