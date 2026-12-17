@@ -26,7 +26,10 @@ class NjsAppBar extends StatelessWidget implements PreferredSizeWidget {
           icon: const Icon(Icons.stars, color: Color(0xFF9B2F00), size: 18),
           label: const Text('1.250 Poin', style: TextStyle(color: Color(0xFF261814))),
         ),
-        IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.notifications_outlined),
+        ),
       ],
     );
   }

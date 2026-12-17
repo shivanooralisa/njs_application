@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 class NjsBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
-  const NjsBottomNav({super.key, required this.currentIndex, required this.onTap});
+  const NjsBottomNav({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -52,7 +52,10 @@ class _MainPageState extends State<MainPage> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xFF9B2F00),
         foregroundColor: Colors.white,
-        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QrPage())),
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const QrPage()),
+        ),
         child: const Icon(Icons.qr_code_scanner),
       ),
       bottomNavigationBar: NjsBottomNav(
