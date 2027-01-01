@@ -32,7 +32,7 @@ class NjsAppBar extends StatelessWidget implements PreferredSizeWidget {
             children: [
               Text('NJS Zone',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-              Text('Kemang Hub',
+              Text('Cabang Banjarmasin',
                   style: TextStyle(fontSize: 11, color: Color(0xFF7A7267))),
             ],
           ),
