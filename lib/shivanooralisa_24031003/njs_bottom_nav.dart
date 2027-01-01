@@ -16,7 +16,8 @@ class NjsBottomNav extends StatelessWidget {
       surfaceTintColor: Colors.white,
       shape: const CircularNotchedRectangle(),
       notchMargin: 8,
-      height: 64,
+      height: 70,
+      padding: EdgeInsets.zero,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
@@ -37,16 +38,21 @@ class NjsBottomNav extends StatelessWidget {
       onTap: () => onTap(index),
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, color: color, size: 22),
-            Text(label,
-                style: TextStyle(
-                    fontSize: 11,
-                    color: color,
-                    fontWeight: active ? FontWeight.w800 : FontWeight.w500)),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                color: color,
+                fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+              ),
+            ),
           ],
         ),
       ),
