@@ -12,128 +12,94 @@ class BerandaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       children: [
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Halo, User',
+        // Hero Card
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1B4332),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: const Color(0xFFC59B5F)),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Buka 08.00 – 22.00 • Gold Member',
+                  style: TextStyle(color: Color(0xFFE3C082), fontSize: 11.5)),
+              SizedBox(height: 8),
+              Text('Halo, Shiva',
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF261814),
-                  ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'Mau pilih layanan apa hari ini?',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF59413A)),
-                ),
-              ],
-            ),
-            Text(
-              'Buka s/d 22.00',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF006A63),
-              ),
-            ),
-          ],
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800)),
+              SizedBox(height: 4),
+              Text('Gym, Cafe, dan Car Wash dalam satu aplikasi.',
+                  style: TextStyle(color: Colors.white70, fontSize: 13)),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
+        const Text('Pilih Layanan',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 10),
 
-        // 3 Kartu Layanan — sudah pakai gambar dari lib/img/
-        _kartuLayanan(
-          judul: 'Mini Gym',
-          sub: 'lihat paket coaching gym or personal trainer',
-          gambar: 'lib/img/gym.png',
-          iconCadangan: Icons.fitness_center,
-          warna: const Color(0xFF9B2F00),
-          bg: const Color(0xFFFFE9E3),
-          onTap: onKeLayanan,
-        ),
-        const SizedBox(height: 12),
-        _kartuLayanan(
-          judul: 'Cafe & Protein',
-          sub: 'Daftar menu',
-          gambar: 'lib/img/cafe.png',
-          iconCadangan: Icons.local_cafe,
-          warna: const Color(0xFF006A63),
-          bg: const Color(0xFFDFF7F4),
-          onTap: onKeLayanan,
-        ),
-        const SizedBox(height: 12),
-        _kartuLayanan(
-          judul: 'Car Wash',
-          sub: 'Lihat paket',
-          gambar: 'lib/img/carwash.png',
-          iconCadangan: Icons.local_car_wash,
-          warna: const Color(0xFF1D4ED8),
-          bg: const Color(0xFFE0ECFF),
-          onTap: onKeLayanan,
+        _card('Mini Gym', 'Sesi latihan & trainer', 'lib/img/gym.png',
+            Icons.fitness_center, onKeLayanan),
+        _card('Cafe & Protein', 'Kopi & protein bowl', 'lib/img/cafe.png',
+            Icons.local_cafe, onKeLayanan),
+        _card('Car Wash', 'Cuci salju & vakum', 'lib/img/carwash.png',
+            Icons.local_car_wash, onKeLayanan),
+
+        const SizedBox(height: 8),
+        ListTile(
+          onTap: onKeAktivitas,
+          tileColor: const Color(0xFF1E1D1B),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          leading: const Icon(Icons.schedule_rounded, color: Color(0xFFE3C082)),
+          title: const Text('Cek Aktivitas Berjalan',
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+          trailing: const Icon(Icons.chevron_right, color: Color(0xFFE3C082)),
         ),
       ],
     );
   }
 
-  Widget _kartuLayanan({
-    required String judul,
-    required String sub,
-    required String gambar,
-    required IconData iconCadangan,
-    required Color warna,
-    required Color bg,
-    required VoidCallback onTap,
-  }) {
+  Widget _card(String judul, String sub, String img, IconData icon,
+      VoidCallback onTap) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE1BFB5)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE6DFD3)),
       ),
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 8,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         onTap: onTap,
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: Image.asset(
-            gambar,
-            width: 56,
-            height: 56,
+            img,
+            width: 52,
+            height: 52,
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => Container(
-              width: 56,
-              height: 56,
-              color: bg,
-              child: Icon(iconCadangan, color: warna, size: 26),
+              width: 52,
+              height: 52,
+              color: const Color(0xFFEEE9DF),
+              child: Icon(icon, color: const Color(0xFF1B4332)),
             ),
           ),
         ),
-        title: Text(
-          judul,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF261814),
-          ),
-        ),
-        subtitle: Text(
-          sub,
-          style: const TextStyle(fontSize: 13, color: Color(0xFF59413A)),
-        ),
-        trailing: const Icon(
-          Icons.arrow_forward_ios_rounded,
-          size: 16,
-          color: Color(0xFF59413A),
-        ),
+        title: Text(judul,
+            style: const TextStyle(
+                fontWeight: FontWeight.w800, color: Color(0xFF1E1D1B))),
+        subtitle: Text(sub,
+            style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B655B))),
+        trailing: const Icon(Icons.chevron_right, color: Color(0xFF1E1D1B)),
       ),
     );
   }
