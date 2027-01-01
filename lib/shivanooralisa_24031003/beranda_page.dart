@@ -28,7 +28,7 @@ class BerandaPage extends StatelessWidget {
               Text('Buka 08.00 – 22.00 • Gold Member',
                   style: TextStyle(color: Color(0xFFE3C082), fontSize: 11.5)),
               SizedBox(height: 8),
-              Text('Halo, Shiva',
+              Text('Halo, User',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 24,
